@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Shorts Blocker</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0f0f0f;
+      color: #f1f1f1;
+      width: 280px;
+      padding: 0;
+      user-select: none;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px 12px;
+      border-bottom: 1px solid #272727;
+    }
+
+    .logo {
+      width: 28px;
+      height: 28px;
+      background: #ff0000;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo svg { width: 16px; height: 16px; fill: #fff; }
+
+    header h1 {
+      font-size: 14px;
+      font-weight: 600;
+      flex: 1;
+      line-height: 1.2;
+    }
+
+    /* Master toggle */
+    .master-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid #272727;
+    }
+
+    .master-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #aaa;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Options list */
+    .options {
+      padding: 8px 0;
+    }
+
+    .option-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 16px;
+      transition: background 0.15s;
+    }
+
+    .option-row:hover { background: #1a1a1a; }
+
+    .option-label {
+      font-size: 13px;
+      color: #e0e0e0;
+      line-height: 1.3;
+    }
+
+    .option-sub {
+      font-size: 11px;
+      color: #717171;
+      margin-top: 1px;
+    }
+
+    /* Toggle switch */
+    .toggle {
+      position: relative;
+      width: 36px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .toggle input { opacity: 0; width: 0; height: 0; position: absolute; }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #3d3d3d;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .slider::before {
+      content: '';
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      left: 3px;
+      top: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform 0.2s;
+    }
+
+    input:checked + .slider { background: #ff0000; }
+    input:checked + .slider::before { transform: translateX(16px); }
+
+    .toggle.disabled .slider { opacity: 0.35; cursor: default; pointer-events: none; }
+
+    footer {
+      padding: 10px 16px;
+      border-top: 1px solid #272727;
+      font-size: 11px;
+      color: #555;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <!-- Scissors icon -->
+        <path d="M12 12L6.5 6.5m0 0A2.5 2.5 0 1 0 3 4a2.5 2.5 0 0 0 3.5 2.5zm0 0L3 9m9 3l5.5 5.5m0 0A2.5 2.5 0 1 0 21 20a2.5 2.5 0 0 0-3.5-2.5zm0 0L21 15M12 12l-3-3"/>
+        <!-- Simpler: slash icon -->
+      </svg>
+    </div>
+    <h1>YouTube Shorts Blocker</h1>
+  </header>
+
+  <div class="master-row">
+    <span class="master-label">Extension</span>
+    <label class="toggle">
+      <input type="checkbox" id="enabled">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="options" id="options">
+    <div class="option-row">
+      <div>
+        <div class="option-label">Redirect Shorts URLs</div>
+        <div class="option-sub">Opens /shorts/ links as regular videos</div>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="redirectShorts">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="option-row">
+      <div>
+        <div class="option-label">Hide Shorts shelf</div>
+        <div class="option-sub">Removes Shorts rows on homepage &amp; subscriptions</div>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="hideShortsShelf">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="option-row">
+      <div>
+        <div class="option-label">Hide sidebar link</div>
+        <div class="option-sub">Removes Shorts from the left-side guide</div>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="hideSidebarLink">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="option-row">
+      <div>
+        <div class="option-label">Hide Shorts in feed &amp; search</div>
+        <div class="option-sub">Filters out Short video cards everywhere</div>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="hideShortsInFeed">
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <footer>Changes apply immediately on YouTube</footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

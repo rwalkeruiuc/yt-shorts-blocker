@@ -1,0 +1,43 @@
+/* YouTube Shorts Blocker - hide Shorts elements via CSS for instant removal */
+
+/* Shorts shelf on homepage and subscriptions */
+ytd-reel-shelf-renderer,
+ytd-rich-shelf-renderer[is-shorts],
+[is-shorts] {
+  display: none !important;
+}
+
+/* Shorts sidebar entry in the guide */
+ytd-guide-entry-renderer a[title="Shorts"],
+ytd-mini-guide-entry-renderer a[title="Shorts"] {
+  display: none !important;
+}
+
+/* Shorts tab on channel pages */
+yt-tab-shape[tab-title="Shorts"],
+tp-yt-paper-tab:has([title="Shorts"]) {
+  display: none !important;
+}
+
+/* Shorts chips in search filters */
+yt-chip-cloud-chip-renderer[chip-style="STYLE_DEFAULT"]:has([title="Shorts"]) {
+  display: none !important;
+}
+
+/* Shorts video items in search results / feed */
+ytd-video-renderer:has(a[href*="/shorts/"]),
+ytd-grid-video-renderer:has(a[href*="/shorts/"]),
+ytd-rich-item-renderer:has(a[href*="/shorts/"]),
+ytd-compact-video-renderer:has(a[href*="/shorts/"]) {
+  display: none !important;
+}
+
+/* Shorts shelf in search results */
+ytd-reel-shelf-renderer {
+  display: none !important;
+}
+
+/* Bottom nav Shorts button on mobile-style layout */
+ytd-pivot-bar-item-renderer:has([tab-identifier="FEshorts"]) {
+  display: none !important;
+}
